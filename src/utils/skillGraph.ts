@@ -294,6 +294,7 @@ export function buildShareableUrl(state: {
   matchMode: TagMatchMode;
 }): string {
   const url = new URL(window.location.href);
+  const existingView = url.searchParams.get('view');
   url.search = '';
   if (state.world === 'life') {
     url.searchParams.set('world', 'life');
@@ -301,6 +302,9 @@ export function buildShareableUrl(state: {
   } else {
     if (state.tab && state.tab !== 'overview') {
       url.searchParams.set('tab', state.tab);
+      if (state.tab === 'experience' && existingView === 'map') {
+        url.searchParams.set('view', 'map');
+      }
     }
     if (state.tags.length > 0) {
       url.searchParams.set('tags', state.tags.join(','));

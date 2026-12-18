@@ -76,6 +76,12 @@ export function PortfolioView({
 
   const [blogCategory, setBlogCategory] = useState<string>('All');
   const [bottomPanel, setBottomPanel] = useState<'credentials' | 'map'>('credentials');
+  const [careerSubView, setCareerSubView] = useState<'journey' | 'map'>(() => {
+    const viewParam = new URLSearchParams(window.location.search).get('view');
+    return viewParam === 'map' ? 'map' : 'journey';
+  });
+  const effectiveCareerSubView: 'journey' | 'map' =
+    !canEdit && !showExpertiseMap ? 'journey' : careerSubView;
   const [repoRailIdx, setRepoRailIdx] = useState<number>(1);
   const [postRailIdx, setPostRailIdx] = useState<number>(1);
   const [dragState, setDragState] = useState<{
@@ -90,12 +96,15 @@ export function PortfolioView({
   const postRailRef = useRef<HTMLDivElement | null>(null);
 
   const jumpToExperience = (expId: string) => {
+    setCareerSubView('journey');
     setPendingExpId(expId);
     setPortfolioTab('experience');
   };
 
   useEffect(() => {
-    if (portfolioTab !== 'experience' || !pendingExpId) return;
+    if (portfolioTab !== 'experience' || effectiveCareerSubView !== 'journey' || !pendingExpId) {
+      return;
+    }
     const targetId = pendingExpId;
     let raf1 = 0;
     let raf2 = 0;
@@ -115,7 +124,7 @@ export function PortfolioView({
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
     };
-  }, [portfolioTab, pendingExpId]);
+  }, [portfolioTab, effectiveCareerSubView, pendingExpId]);
 
   useEffect(() => {
     if (!highlightedExpId) return;
@@ -955,6 +964,7 @@ export function PortfolioView({
                   type="button"
                   className="btn btn-sm btn-ghost"
                   onClick={() => {
+                    setCareerSubView('journey');
                     setPortfolioTab('experience');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
@@ -1028,11 +1038,57 @@ export function PortfolioView({
         <>
           <SkillLens />
 
-          <div className="section-header">
+          <div className="section-header" style={{ alignItems: 'center' }}>
             <div>
               <div className="section-kicker">Career Journal &amp; Resume</div>
               <h1>Work, Education &amp; Expertise</h1>
             </div>
+
+            {(showExpertiseMap || canEdit) && (
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <div className="world-switcher" role="tablist" aria-label="Career Journal view">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={effectiveCareerSubView === 'journey'}
+                    className={`world-btn ${effectiveCareerSubView === 'journey' ? 'active' : ''}`}
+                    onClick={() => setCareerSubView('journey')}
+                  >
+                    Career Journey
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={effectiveCareerSubView === 'map'}
+                    className={`world-btn ${effectiveCareerSubView === 'map' ? 'active' : ''}`}
+                    onClick={() => setCareerSubView('map')}
+                  >
+                    Skills Map
+                  </button>
+                </div>
+                {canEdit && (
+                  <button
+                    type="button"
+                    className={`inline-eye-btn ${showExpertiseMap ? 'is-on' : 'is-off'}`}
+                    onClick={() =>
+                      void updateSiteConfig({
+                        ...data.siteConfig,
+                        showExpertiseMap: !showExpertiseMap,
+                      })
+                    }
+                    title={
+                      showExpertiseMap
+                        ? 'Hide Skills Map from visitors'
+                        : 'Show Skills Map to visitors'
+                    }
+                    aria-label="Toggle Skills Map visibility"
+                  >
+                    {showExpertiseMap ? <Eye size={14} /> : <EyeOff size={14} />}
+                  </button>
+                )}
+              </div>
+            )}
+
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {resumeUrl && (
                 <a href={resumeUrl} download target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
@@ -1055,12 +1111,14 @@ export function PortfolioView({
             </div>
           </div>
 
-          {(showExpertiseMap || canEdit) && (
+          {effectiveCareerSubView === 'map' && (showExpertiseMap || canEdit) && (
             <div className={!showExpertiseMap ? 'section-hidden-draft' : undefined}>
               <ExpertiseMap onSelectEntity={handleMapEntityClick} />
             </div>
           )}
 
+          {effectiveCareerSubView === 'journey' && (
+          <>
           <section>
             <div className="section-header" style={{ marginBottom: 14 }}>
               <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -1133,6 +1191,8 @@ export function PortfolioView({
                 ))}
               </div>
             </section>
+          )}
+          </>
           )}
         </>
       )}
