@@ -85,6 +85,69 @@ export function computeSkillCounts(
   });
 }
 
+export interface ResumeSkillCategory {
+  label: string;
+  skills: string[];
+}
+
+function splitTopLevelCommas(text: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === '(') depth += 1;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      parts.push(text.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  const tail = text.slice(start).trim();
+  if (tail) parts.push(tail);
+  return parts;
+}
+
+/**
+ * Parses `siteConfig.skillGroups` (e.g. `GCP (Cloud Run, Firestore)`) into normalized
+ * canonical skill names per technical category (excluding Spoken Languages).
+ */
+export function parseResumeSkillGroups(
+  skillGroups?: { label: string; items: string }[],
+): ResumeSkillCategory[] {
+  if (!skillGroups || skillGroups.length === 0) return [];
+  const categories: ResumeSkillCategory[] = [];
+
+  for (const group of skillGroups) {
+    if (group.label.toLowerCase().includes('language')) continue;
+    const expanded: string[] = [];
+    for (const token of splitTopLevelCommas(group.items)) {
+      const parenMatch = token.match(/^([^(]+)\(([^)]+)\)$/);
+      if (parenMatch) {
+        const parent = parenMatch[1].trim();
+        const children = parenMatch[2]
+          .split(',')
+          .map((c) => c.trim())
+          .filter(Boolean);
+        if (parent.toLowerCase() === 'azure') {
+          for (const child of children) {
+            expanded.push(`Azure ${child}`);
+          }
+        } else {
+          expanded.push(parent);
+          for (const child of children) {
+            expanded.push(child);
+          }
+        }
+      } else {
+        expanded.push(token.replace(/OAuth\s*2\.0\/PKCE/i, 'OAuth 2.0 / PKCE'));
+      }
+    }
+    categories.push({ label: group.label, skills: dedupeTags(expanded) });
+  }
+  return categories;
+}
+
 export function buildExpertiseGraph(
   data: {
     experiences: ExperienceItem[];
@@ -93,8 +156,16 @@ export function buildExpertiseGraph(
   },
   includeHidden: boolean,
   maxSkills = 7,
+  options?: { allowedSkillTags?: string[]; maxEntities?: number; compact?: boolean },
 ): ExpertiseGraphData {
-  const counts = computeSkillCounts(data, includeHidden).slice(0, maxSkills);
+  const allCounts = computeSkillCounts(data, includeHidden);
+  const allowedSet = options?.allowedSkillTags
+    ? new Set(options.allowedSkillTags.map((t) => t.toLowerCase()))
+    : null;
+  const filteredCounts = allowedSet
+    ? allCounts.filter((c) => allowedSet.has(c.tag.toLowerCase()))
+    : allCounts;
+  const counts = Number.isFinite(maxSkills) ? filteredCounts.slice(0, maxSkills) : filteredCounts;
   const topSkillKeys = new Set(counts.map((c) => c.tag.toLowerCase()));
 
   const rawEntities: Omit<GraphEntityNode, 'x' | 'y'>[] = [];
@@ -142,9 +213,13 @@ export function buildExpertiseGraph(
     }
   }
 
-  const limitedEntities = rawEntities.slice(0, 9);
+  const maxEntities = options?.maxEntities ?? 9;
+  const limitedEntities = Number.isFinite(maxEntities)
+    ? rawEntities.slice(0, maxEntities)
+    : rawEntities;
   const rows = Math.max(counts.length, limitedEntities.length, 4);
-  const height = Math.max(260, rows * 44 + 34);
+  const rowStep = options?.compact ? 30 : rows > 14 ? 32 : rows > 9 ? 36 : 44;
+  const height = Math.max(260, rows * rowStep + 40);
 
   const skillGap = counts.length > 1 ? (height - 56) / (counts.length - 1) : 0;
   const skills: GraphSkillNode[] = counts.map((c, idx) => ({

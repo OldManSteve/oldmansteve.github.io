@@ -4,7 +4,12 @@ import { mergeGithubRepos, type RawGithubRepo } from '../../services/github';
 import { buildPublicSnapshot } from '../publicSnapshot';
 import { reorderById, sortByOrder } from '../reorder';
 import { parseInlineMarkdown, safeUrl } from '../sanitize';
-import { buildExpertiseGraph, computeSkillCounts, matchesTags } from '../skillGraph';
+import {
+  buildExpertiseGraph,
+  computeSkillCounts,
+  matchesTags,
+  parseResumeSkillGroups,
+} from '../skillGraph';
 
 describe('XSS & URL Sanitization (sanitize.ts)', () => {
   it('allows safe HTTPS, mailto, relative paths, and validated WebP data URIs', () => {
@@ -44,13 +49,13 @@ describe('Cross-Entity Skill Lens & Visual Expertise Graph (skillGraph.ts)', () 
     const visitorCounts = computeSkillCounts(SEED_DATA, false);
     const ownerCounts = computeSkillCounts(SEED_DATA, true);
 
-    const cloudCount = visitorCounts.find((c) => c.tag === 'Cloud');
-    expect(cloudCount).toBeDefined();
-    expect(cloudCount!.work).toBeGreaterThanOrEqual(1);
-    expect(cloudCount!.study).toBeGreaterThanOrEqual(1);
-    expect(cloudCount!.posts).toBeGreaterThanOrEqual(1);
+    const gcpCount = visitorCounts.find((c) => c.tag === 'GCP');
+    expect(gcpCount).toBeDefined();
+    expect(gcpCount!.work).toBeGreaterThanOrEqual(1);
+    expect(gcpCount!.study).toBeGreaterThanOrEqual(1);
+    expect(gcpCount!.posts).toBeGreaterThanOrEqual(1);
     // All OldManSteve repos start hidden by default so visitors see 0 repo counts until published
-    expect(cloudCount!.repos).toBe(0);
+    expect(gcpCount!.repos).toBe(0);
 
     // Hidden OldManSteve repo has language 'Jupyter Notebook' — must NOT leak to visitor skill counts
     expect(visitorCounts.some((c) => c.tag === 'Jupyter Notebook')).toBe(false);
@@ -78,11 +83,33 @@ describe('Cross-Entity Skill Lens & Visual Expertise Graph (skillGraph.ts)', () 
   });
 
   it('builds a connected SVG expertise graph from real portfolio data', () => {
-    const graph = buildExpertiseGraph(SEED_DATA, false, 6);
-    expect(graph.skills.length).toBeGreaterThan(0);
+    const graph = buildExpertiseGraph(SEED_DATA, false, Number.POSITIVE_INFINITY, {
+      maxEntities: Number.POSITIVE_INFINITY,
+    });
+    expect(graph.skills.length).toBeGreaterThanOrEqual(20);
     expect(graph.entities.length).toBeGreaterThan(0);
     expect(graph.edges.length).toBeGreaterThan(0);
     expect(graph.height).toBeGreaterThanOrEqual(260);
+  });
+
+  it('parses all 4 technical resume skill groups exhaustively (excluding spoken languages)', () => {
+    const categories = parseResumeSkillGroups(SEED_DATA.siteConfig.skillGroups);
+    expect(categories.map((c) => c.label)).toEqual([
+      'Cloud & Infra',
+      'AI & Automation',
+      'Programming & Frameworks',
+      'Security & Compliance',
+    ]);
+    const all = categories.flatMap((c) => c.skills);
+    expect(all).toHaveLength(41);
+    expect(all).toContain('GCP');
+    expect(all).toContain('Cloud Run');
+    expect(all).toContain('Azure OpenAI');
+    expect(all).toContain('Azure AI Search');
+    expect(all).toContain('OAuth 2.0 / PKCE');
+    expect(all).toContain('UiPath');
+    expect(all).toContain('REST APIs');
+    expect(all).toContain('Burp Suite');
   });
 });
 

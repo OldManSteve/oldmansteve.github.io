@@ -62,12 +62,24 @@
       ],
       "tags": [
         "GCP",
-        "AI",
-        "Python",
-        "Security",
+        "Cloud Run",
+        "Firestore",
+        "Cloud SQL",
+        "VPC",
+        "IAM",
         "Terraform",
-        "Cloud",
-        "Architecture"
+        "Workspace Admin",
+        "Gemini Enterprise",
+        "Workspace Studio",
+        "RAG",
+        "Agentic AI / MCP",
+        "Apps Script",
+        "Python",
+        "CIS Benchmarks",
+        "OAuth 2.0 / PKCE",
+        "DLP & Zero Trust",
+        "IM8",
+        "Cloud Security"
       ],
       "published": true,
       "order": 1
@@ -86,11 +98,13 @@
         "Legacy Modernization & Developer Tooling: Decoupled legacy low-code modules from proprietary Business Object dependencies, scripted Python utilities for onboarding, issue reproduction, and debugging, and coordinated REST API integrations and UAT releases."
       ],
       "tags": [
-        "AI",
-        "Cloud",
+        "Azure OpenAI",
+        "Azure AI Search",
+        "Blob Storage",
+        "Semantic Kernel",
+        "RAG",
         "Python",
-        "Automation",
-        "Architecture"
+        "REST APIs"
       ],
       "published": true,
       "order": 2
@@ -109,7 +123,8 @@
       ],
       "tags": [
         "Python",
-        "Automation"
+        "Python RPA",
+        "UiPath"
       ],
       "published": true,
       "order": 3
@@ -128,8 +143,7 @@
         "3rd Place, Code Olympics 2023."
       ],
       "tags": [
-        "Cloud",
-        "AI"
+        "Computing Science"
       ],
       "published": true,
       "order": 4
@@ -148,7 +162,8 @@
         "Diploma Plus Certificates in Advanced Computing Mathematics & Japanese."
       ],
       "tags": [
-        "Security"
+        "Cybersecurity",
+        "Forensics"
       ],
       "published": true,
       "order": 5
@@ -169,9 +184,9 @@
       ],
       "tags": [
         "GCP",
-        "Cloud",
-        "Architecture",
-        "Automation"
+        "Workspace Admin",
+        "Python RPA",
+        "UiPath"
       ],
       "published": true,
       "order": 6

@@ -1,5 +1,5 @@
 import { Eye, EyeOff, Link2, X } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { computeSkillCounts, getRepoAllTags, matchesTags } from '../utils/skillGraph';
 
@@ -20,6 +20,7 @@ export function SkillLens({ rightSlot }: SkillLensProps) {
     updateSiteConfig,
   } = usePortfolio();
 
+  const [expanded, setExpanded] = useState(false);
   const isShown = data.siteConfig.showSkillLens !== false;
   const showRepos = canEdit || data.siteConfig.showFeaturedProjects !== false;
   const showPosts = canEdit || data.siteConfig.showFeaturedPosts !== false;
@@ -83,7 +84,7 @@ export function SkillLens({ rightSlot }: SkillLensProps) {
           >
             All
           </button>
-          {skillCounts.map((sc) => {
+          {(expanded ? skillCounts : skillCounts.slice(0, 12)).map((sc) => {
             const isSelected = selectedTags.some(
               (t) => t.toLowerCase() === sc.tag.toLowerCase(),
             );
@@ -106,6 +107,16 @@ export function SkillLens({ rightSlot }: SkillLensProps) {
               </button>
             );
           })}
+          {skillCounts.length > 12 && (
+            <button
+              type="button"
+              className="tag-pill clickable"
+              onClick={() => setExpanded((v) => !v)}
+              style={{ borderStyle: 'dashed', color: 'var(--accent-text)' }}
+            >
+              {expanded ? 'Show fewer' : `+${skillCounts.length - 12} more`}
+            </button>
+          )}
         </div>
       </div>
 
@@ -169,6 +180,16 @@ export function SkillLens({ rightSlot }: SkillLensProps) {
           <span className="mono" style={{ fontSize: '0.72rem', opacity: 0.9 }}>
             URL synced
           </span>
+          {skillCounts.length > 12 && (
+            <button
+              type="button"
+              className="tag-pill clickable"
+              onClick={() => setExpanded((v) => !v)}
+              style={{ borderStyle: 'dashed', color: 'var(--accent-text)' }}
+            >
+              {expanded ? 'Show fewer' : `+${skillCounts.length - 12} more`}
+            </button>
+          )}
         </div>
       )}
     </section>
