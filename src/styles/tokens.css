@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "./layout.css";
+@import "./components.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   EDITORIAL PORTFOLIO — Design Tokens (Harmonized with AI Studio UI Harness)
+   Fraunces (Display) · Plus Jakarta Sans (UI) · IBM Plex Mono (Meta)
+   Light: Crisp Gallery (#FAFAFA / #FFFFFF) · Cobalt (#1D4ED8) · Teal (#0F766E)
+   Dark:  Obsidian (#0A0A0C / #121216)      · Sky (#60A5FA)    · Teal (#2DD4BF)
+   ============================================================================ */
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-std: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --dur-fast: 150ms;
+    --dur-med: 240ms;
+    --dur-world: 280ms;
+
+    --max-width: 72rem;
+    --nav-height: 64px;
+  }
+
+  /* 1. CRISP GALLERY — LIGHT (Default) */
+  :root,
+  html[data-theme='light'] {
+    color-scheme: light;
+    --bg-canvas: #fafafa;
+    --bg-nav: rgba(255, 255, 255, 0.95);
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #f4f4f5;
+    --bg-surface-hover: #e4e4e7;
+    --bg-subtle: rgba(24, 24, 27, 0.035);
+    --bg-input: #ffffff;
+
+    --border-hairline: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --border-focus: #1d4ed8;
+
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-contrast: #ffffff;
+    --accent-soft: #eff6ff;
+    --accent-text: #1d4ed8;
+
+    --accent-secondary: #0f766e;
+    --accent-secondary-soft: #f0fdfa;
+    --accent-secondary-text: #0f766e;
+
+    --danger: #be123c;
+    --danger-soft: rgba(190, 18, 60, 0.08);
+    --warning: #b45309;
+    --warning-soft: #fef3c7;
+
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --shadow-card-hover: 0 6px 20px -12px rgba(24, 24, 27, 0.16);
+    --shadow-float: 0 20px 44px -16px rgba(24, 24, 27, 0.22);
+  }
+
+  /* Beyond Work Teal accent in Light */
+  html[data-world='life'][data-theme='light'] {
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --accent-contrast: #ffffff;
+    --accent-soft: #f0fdfa;
+    --accent-text: #0f766e;
+    --border-focus: #0f766e;
+  }
+
+  /* 2. OBSIDIAN — DARK */
+  html[data-theme='dark'],
+  html.dark {
+    color-scheme: dark;
+    --bg-canvas: #0a0a0c;
+    --bg-nav: rgba(18, 18, 22, 0.95);
+    --bg-surface: #121216;
+    --bg-surface-elevated: #18181b;
+    --bg-surface-hover: #27272a;
+    --bg-subtle: rgba(244, 244, 245, 0.04);
+    --bg-input: #141419;
+
+    --border-hairline: #27272a;
+    --border-strong: #3f3f46;
+    --border-focus: #60a5fa;
+
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #8e8e98;
+
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-contrast: #09090b;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --accent-text: #60a5fa;
+
+    --accent-secondary: #2dd4bf;
+    --accent-secondary-soft: rgba(45, 212, 191, 0.14);
+    --accent-secondary-text: #2dd4bf;
+
+    --danger: #fb7185;
+    --danger-soft: rgba(251, 113, 133, 0.14);
+    --warning: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.14);
+
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    --shadow-card-hover: 0 10px 28px -16px rgba(0, 0, 0, 0.72);
+    --shadow-float: 0 24px 48px -16px rgba(0, 0, 0, 0.85);
+  }
+
+  /* Beyond Work Teal accent in Dark */
+  html[data-world='life'][data-theme='dark'],
+  html[data-world='life'].dark {
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-contrast: #09090b;
+    --accent-soft: rgba(45, 212, 191, 0.14);
+    --accent-text: #2dd4bf;
+    --border-focus: #2dd4bf;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    transition: background-color var(--dur-med) var(--ease-out), color var(--dur-fast) var(--ease-std);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Scope display heading & copy defaults to content & modals so nav Tailwind classes stay untouched */
+  .main-content h1,
+  .main-content h2,
+  .main-content h3,
+  .main-content h4,
+  .modal-panel h1,
+  .modal-panel h2,
+  .modal-panel h3,
+  .modal-panel h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    font-weight: 600;
+  }
+
+  .main-content h1 {
+    font-size: clamp(2rem, 4.1vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .main-content h2 {
+    font-size: clamp(1.38rem, 2.2vw, 1.78rem);
+  }
+
+  .main-content h3 {
+    font-size: 1.15rem;
+  }
+
+  .main-content p,
+  .modal-panel p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .main-content a,
+  .modal-panel a {
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  code,
+  pre,
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

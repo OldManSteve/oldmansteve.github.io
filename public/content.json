@@ -1,0 +1,182 @@
+{
+  "siteConfig": {
+    "id": "main",
+    "displayName": "Benjamin Liew",
+    "brandHandle": "oldmansteve.github.io",
+    "headline": "Cloud Architecture, Agentic AI & Pre-Sales Engineering.",
+    "subheadline": "Cloud Architecture · Agentic AI & Automation · Pre-Sales Engineering",
+    "bio": "GCP-certified Cloud Architect and Pre-Sales Engineer with a cybersecurity background, turning ambiguous requirements into secure, cost-conscious cloud and agentic AI solutions. Thrives in cross-functional teams — bridging executives and engineering from Terraform builds to CXO showcases.",
+    "location": "Singapore",
+    "githubUsername": "OldManSteve",
+    "linkedinUrl": "https://www.linkedin.com/in/benjamin-liew-jing-de/",
+    "email": "benjaminliew10@gmail.com",
+    "resumePdfUrl": "./resume.pdf",
+    "beyondWorkEnabled": false,
+    "beyondWorkIntro": "Personal space outside work. Toggle Beyond Work visible in Studio Mode once you add entries.",
+    "showExpertiseMap": true,
+    "showSkillLens": true,
+    "showFeaturedProjects": false,
+    "showFeaturedPosts": false,
+    "showResumeButton": true,
+    "showLinkedinButton": true,
+    "defaultTheme": "light",
+    "skillGroups": [
+      {
+        "label": "Cloud & Infra",
+        "items": "GCP (Cloud Run, Firestore, Cloud SQL, VPC, IAM), Terraform, Kubernetes, Docker, Azure (OpenAI, AI Search), Workspace Admin"
+      },
+      {
+        "label": "AI & Automation",
+        "items": "Gemini Enterprise, Workspace Studio, RAG, Agentic AI / MCP, Semantic Kernel, Python RPA, UiPath, Apps Script"
+      },
+      {
+        "label": "Programming & Frameworks",
+        "items": "Python, C, C++, C#, Java, JavaScript, SQL, R, React, Django, Redis, REST APIs, HTML/CSS"
+      },
+      {
+        "label": "Security & Compliance",
+        "items": "CIS Benchmarks, OAuth 2.0/PKCE, DLP & Zero Trust, IM8, Cloud Security, Burp Suite, Cryptography, Forensics"
+      },
+      {
+        "label": "Spoken Languages",
+        "items": "English (Native), Mandarin (Native), Japanese (Conversational)"
+      }
+    ]
+  },
+  "tabs": [],
+  "experiences": [
+    {
+      "id": "exp-work-google",
+      "kind": "work",
+      "title": "Professional Cloud Architect Trainee — Skills Ignition SG Traineeship Programme",
+      "organization": "Google (Google Cloud)",
+      "period": "Apr 2026 — Present",
+      "location": "Singapore",
+      "summary": "Hosted in APAC Pre-Sales Customer Engineering (12-month traineeship: cloud architecture, applied AI & executive enablement).",
+      "highlights": [
+        "Cloud Security Governance Tooling (MCP App): Engineered a customer-hosted, read-only Workspace audit framework (Python, OAuth 2.0 PKCE, Cloud Identity Policy API, Admin SDK, DNS-over-HTTPS) evaluating 93% of 86 CIS v1.4.0 controls in <5 min, pairing fail-closed guardrails with a Material Design 3 deep-link dashboard and 4-tab Sheets audit exports.",
+        "Executive AI Showcases & PoV Demos: Partnered with APAC marketing and sales leads under tight timelines to deliver a Cloud Run + Firestore event app (no-code CMS, QR tracking) and live F1 strategy simulator (Gemini + Apps Script) for 60 APAC CXOs across 41 accounts (94% CSAT), backing a multi-million-dollar pipeline as reusable demo IP.",
+        "Zero-Trust AI Landing Zone (Terraform IaC): Co-designed an IM8-compliant GCP Agentic AI Landing Zone MVP (dual-VPC isolation, ingress, IAM baseline) in 5 weeks — resolving ambiguous requirements cross-functionally to cut setup from 4–6 weeks to ~3-min self-service.",
+        "Enterprise Agentic AI Workflows: Prototyped reusable Gemini Enterprise & Workspace Studio agents, translating legacy HR flows into an autonomous verification pipeline (Gemini 2.5 Flash, Cloud SQL, RAG, SHA-256 PDF sealing) cutting turnaround from 48h to 30s.",
+        "Pre-Sales Enablement & Technical Workshops: Facilitated executive go-lives, change-management sessions, and customer workshops (420+ attendees), while collaborating with regional CEs to produce global Workspace–M365 coexistence demos & solution guides."
+      ],
+      "tags": [
+        "GCP",
+        "AI",
+        "Python",
+        "Security",
+        "Terraform",
+        "Cloud",
+        "Architecture"
+      ],
+      "published": true,
+      "order": 1
+    },
+    {
+      "id": "exp-work-starvision",
+      "kind": "work",
+      "title": "Application Development Engineer (Intern)",
+      "organization": "Starvision IT",
+      "period": "Sep 2024 — Apr 2025",
+      "location": "Singapore",
+      "summary": "Developed a full-stack AI-powered HRMS RAG chatbot on Azure, reduced cloud search and LLM costs, and modernized legacy enterprise modules.",
+      "highlights": [
+        "RAG Chatbot & Cloud Cost Optimization: Developed a full-stack AI-powered HRMS chatbot (Azure OpenAI, Azure AI Search, Blob Storage, Semantic Kernel SDK); restructured multi-source indexes to downgrade from Standard to Basic tier (~70% search cost reduction) and introduced multi-model routing defaulting to GPT-4o-mini (94% lower LLM cost vs. GPT-4o).",
+        "Modular Self-Service HR Automation: Streamlined repetitive HR policy, leave, and new-hire onboarding inquiries within a modernized UI, modularizing the chat application into a reusable component across HRMS product lines.",
+        "Legacy Modernization & Developer Tooling: Decoupled legacy low-code modules from proprietary Business Object dependencies, scripted Python utilities for onboarding, issue reproduction, and debugging, and coordinated REST API integrations and UAT releases."
+      ],
+      "tags": [
+        "AI",
+        "Cloud",
+        "Python",
+        "Automation",
+        "Architecture"
+      ],
+      "published": true,
+      "order": 2
+    },
+    {
+      "id": "exp-work-np-cet",
+      "kind": "work",
+      "title": "RPA & Automation Intern → Temp Admin Support (Post-Internship Contract)",
+      "organization": "Ngee Ann Polytechnic — CET Academy",
+      "period": "Sep 2021 — May 2022",
+      "location": "Singapore",
+      "summary": "Automated course administration and bulk report generation with Python and UiPath workflows, then retained on a 4-month post-internship contract.",
+      "highlights": [
+        "Award-Winning RPA Automation: Automated course administration and bulk report generation with Python and UiPath workflows, earning the MOE Innergy (Statutory Board) Bronze Award 2022 for work-process innovation.",
+        "Post-Internship Retention & Handover: Retained on a 4-month contract (Feb–May 2022) to maintain and enhance production RPA tools, document operational handover procedures, and assist live course operations."
+      ],
+      "tags": [
+        "Python",
+        "Automation"
+      ],
+      "published": true,
+      "order": 3
+    },
+    {
+      "id": "exp-study-sit-uog",
+      "kind": "study",
+      "badgeLabel": "Degree",
+      "title": "B.Sc. (Hons) in Computing Science (Joint Degree Programme)",
+      "organization": "Singapore Institute of Technology & University of Glasgow",
+      "period": "Aug 2022 — May 2025",
+      "location": "Singapore",
+      "summary": "CGPA: 3.58",
+      "highlights": [
+        "Best Overall Project, Overseas Immersion Programme (OIP 2024).",
+        "3rd Place, Code Olympics 2023."
+      ],
+      "tags": [
+        "Cloud",
+        "AI"
+      ],
+      "published": true,
+      "order": 4
+    },
+    {
+      "id": "exp-study-np-cdf",
+      "kind": "study",
+      "badgeLabel": "Diploma",
+      "title": "Diploma in Cybersecurity & Digital Forensics",
+      "organization": "Ngee Ann Polytechnic",
+      "period": "Apr 2019 — May 2022",
+      "location": "Singapore",
+      "summary": "CGPA: 3.64",
+      "highlights": [
+        "Early Admissions Exercise (EAE).",
+        "Diploma Plus Certificates in Advanced Computing Mathematics & Japanese."
+      ],
+      "tags": [
+        "Security"
+      ],
+      "published": true,
+      "order": 5
+    },
+    {
+      "id": "exp-study-certs",
+      "kind": "study",
+      "badgeLabel": "Certs & Awards",
+      "title": "Certifications & Awards",
+      "organization": "Google Cloud · Ministry of Education (MOE)",
+      "period": "2022 — 2026",
+      "location": "",
+      "summary": "Industry certifications and statutory-board innovation award.",
+      "highlights": [
+        "Google Cloud Certified — Professional Cloud Architect (2026).",
+        "Associate Google Workspace Administrator (2026).",
+        "MOE Innergy (Statutory Board) Award — Bronze (2022) — Automation for Mass Generation of Course Reports."
+      ],
+      "tags": [
+        "GCP",
+        "Cloud",
+        "Architecture",
+        "Automation"
+      ],
+      "published": true,
+      "order": 6
+    }
+  ],
+  "repos": [],
+  "posts": []
+}
