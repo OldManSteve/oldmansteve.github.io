@@ -234,8 +234,8 @@ export function ExpertiseMap({ onSelectEntity, embedded = false }: ExpertiseMapP
       const expEl = expRefs.current.get(ent.id);
       if (!expEl) continue;
       const expRect = expEl.getBoundingClientRect();
-      const x1 = expRect.right - stageRect.left;
-      const y1 = expRect.top + expRect.height / 2 - stageRect.top;
+      const x2 = expRect.left - stageRect.left;
+      const y2 = expRect.top + expRect.height / 2 - stageRect.top;
       const entTagSet = new Set(ent.tags.map((t) => t.toLowerCase()));
 
       for (const cluster of clustersForDisplay) {
@@ -245,8 +245,8 @@ export function ExpertiseMap({ onSelectEntity, embedded = false }: ExpertiseMapP
         const clEl = clusterRefs.current.get(cluster.key);
         if (!clEl) continue;
         const clRect = clEl.getBoundingClientRect();
-        const x2 = clRect.left - stageRect.left;
-        const y2 = clRect.top + clRect.height / 2 - stageRect.top;
+        const x1 = clRect.right - stageRect.left;
+        const y1 = clRect.top + clRect.height / 2 - stageRect.top;
 
         let active = false;
         if (hoveredSkill) {
@@ -362,7 +362,7 @@ export function ExpertiseMap({ onSelectEntity, embedded = false }: ExpertiseMapP
             </button>
           ) : (
             <p style={{ fontSize: '0.82rem' }}>
-              Click an experience on the left to focus its skills · Click any skill to filter
+              Click an experience on the right to focus its skills · Click any skill to filter
             </p>
           )}
         </div>
@@ -432,89 +432,8 @@ export function ExpertiseMap({ onSelectEntity, embedded = false }: ExpertiseMapP
           })}
         </svg>
 
-        {/* Left Column: Experiences & Credentials */}
-        <div className="emap-left" aria-label="Experiences and credentials">
-          <span className="emap-col-label">
-            Experience ({graph.entities.length})
-          </span>
-          {graph.entities.map((ent) => {
-            const isFocused = ent.id === effectiveFocusedId;
-            const entTagSet = new Set(ent.tags.map((t) => t.toLowerCase()));
-            const matchesHoveredSkill = Boolean(
-              hoveredSkill && entTagSet.has(hoveredSkill.toLowerCase()),
-            );
-            const matchesSelectedTags =
-              selectedLower.size > 0 &&
-              ent.tags.some((t) => selectedLower.has(t.toLowerCase()));
-            const isRelated = matchesHoveredSkill || matchesSelectedTags || ent.id === hoveredEntityId;
-            const isDimmed = Boolean(
-              (effectiveFocusedId && !isFocused && ent.id !== hoveredEntityId) ||
-                (hoveredSkill && !matchesHoveredSkill) ||
-                (!effectiveFocusedId && !hoveredSkill && !hoveredEntityId && selectedLower.size > 0 && !matchesSelectedTags),
-            );
-
-            return (
-              <div
-                key={ent.id}
-                ref={(el) => {
-                  if (el) expRefs.current.set(ent.id, el);
-                  else expRefs.current.delete(ent.id);
-                }}
-              >
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={isFocused}
-                  className={`emap-exp-card ${isFocused ? 'is-focused' : isRelated ? 'is-related' : ''} ${
-                    isDimmed ? 'is-dimmed' : ''
-                  }`}
-                  onClick={() => handleToggleFocus(ent.id)}
-                  onMouseEnter={() => setHoveredEntityId(ent.id)}
-                  onMouseLeave={() => setHoveredEntityId(null)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleToggleFocus(ent.id);
-                    }
-                  }}
-                >
-                  <div className="emap-exp-top">
-                    <span
-                      className={`emap-exp-badge ${ent.kind === 'study' ? 'is-secondary' : ''}`}
-                    >
-                      {getEntityBadge(ent)}
-                    </span>
-                    <span className="emap-exp-count">
-                      {ent.tags.length} {ent.tags.length === 1 ? 'skill' : 'skills'}
-                    </span>
-                  </div>
-                  <div className="emap-exp-title">{ent.label}</div>
-                  {ent.sublabel && <div className="emap-exp-sub">{ent.sublabel}</div>}
-                  {isFocused && (
-                    <button
-                      type="button"
-                      className="emap-exp-jump"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectEntity(ent);
-                      }}
-                    >
-                      <span>
-                        {ent.kind === 'work' || ent.kind === 'study'
-                          ? 'View in Career Journey'
-                          : 'Open details'}
-                      </span>
-                      <ArrowRight size={12} />
-                    </button>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Right Column: Branching Skill Clusters */}
-        <div className="emap-right" aria-label="Connected skills grouped by category">
+        {/* Left Column: Branching Skill Clusters */}
+        <div className="emap-left" aria-label="Connected skills grouped by category">
           <span className="emap-col-label">
             {focusedEntity && !showAllInFocus
               ? `Skills Used in Selected Entry (${focusedEntity.tags.length})`
@@ -624,6 +543,88 @@ export function ExpertiseMap({ onSelectEntity, embedded = false }: ExpertiseMapP
               </button>
             </div>
           )}
+        </div>
+
+        {/* Right Column: Experiences & Credentials */}
+        <div className="emap-right" aria-label="Experiences and credentials">
+          <span className="emap-col-label">
+            Experience ({graph.entities.length})
+          </span>
+          {graph.entities.map((ent) => {
+            const isFocused = ent.id === effectiveFocusedId;
+            const isCompact = Boolean(effectiveFocusedId && !isFocused);
+            const entTagSet = new Set(ent.tags.map((t) => t.toLowerCase()));
+            const matchesHoveredSkill = Boolean(
+              hoveredSkill && entTagSet.has(hoveredSkill.toLowerCase()),
+            );
+            const matchesSelectedTags =
+              selectedLower.size > 0 &&
+              ent.tags.some((t) => selectedLower.has(t.toLowerCase()));
+            const isRelated = matchesHoveredSkill || matchesSelectedTags || ent.id === hoveredEntityId;
+            const isDimmed = Boolean(
+              (effectiveFocusedId && !isFocused && ent.id !== hoveredEntityId) ||
+                (hoveredSkill && !matchesHoveredSkill) ||
+                (!effectiveFocusedId && !hoveredSkill && !hoveredEntityId && selectedLower.size > 0 && !matchesSelectedTags),
+            );
+
+            return (
+              <div
+                key={ent.id}
+                ref={(el) => {
+                  if (el) expRefs.current.set(ent.id, el);
+                  else expRefs.current.delete(ent.id);
+                }}
+              >
+                <div
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isFocused}
+                  className={`emap-exp-card ${isFocused ? 'is-focused' : isRelated ? 'is-related' : ''} ${
+                    isDimmed ? 'is-dimmed' : ''
+                  } ${isCompact ? 'is-compact' : ''}`}
+                  onClick={() => handleToggleFocus(ent.id)}
+                  onMouseEnter={() => setHoveredEntityId(ent.id)}
+                  onMouseLeave={() => setHoveredEntityId(null)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleToggleFocus(ent.id);
+                    }
+                  }}
+                >
+                  <div className="emap-exp-top">
+                    <span
+                      className={`emap-exp-badge ${ent.kind === 'study' ? 'is-secondary' : ''}`}
+                    >
+                      {getEntityBadge(ent)}
+                    </span>
+                    <span className="emap-exp-count">
+                      {ent.tags.length} {ent.tags.length === 1 ? 'skill' : 'skills'}
+                    </span>
+                  </div>
+                  <div className="emap-exp-title">{ent.label}</div>
+                  {ent.sublabel && <div className="emap-exp-sub">{ent.sublabel}</div>}
+                  {isFocused && (
+                    <button
+                      type="button"
+                      className="emap-exp-jump"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectEntity(ent);
+                      }}
+                    >
+                      <span>
+                        {ent.kind === 'work' || ent.kind === 'study'
+                          ? 'View in Career Journey'
+                          : 'Open details'}
+                      </span>
+                      <ArrowRight size={12} />
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

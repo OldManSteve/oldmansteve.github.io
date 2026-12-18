@@ -616,7 +616,6 @@
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-contrast);
-  font-weight: 600;
 }
 
 .tag-count {
@@ -1047,13 +1046,13 @@
   color: var(--text-muted);
 }
 
-/* Left-to-Right Spotlight Skills Map (Experience -> Skills) */
+/* Left-to-Right Spotlight Skills Map (Skills -> Experience) */
 .emap-stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 340px);
   gap: 88px;
-  align-items: center;
+  align-items: start;
   padding: 8px 0;
 }
 
@@ -1122,7 +1121,7 @@
   background: var(--bg-surface);
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-card-hover);
-  transform: translateX(4px);
+  transform: translateX(-4px);
 }
 
 .emap-exp-card.is-related {
@@ -1130,10 +1129,10 @@
   border-color: var(--accent);
 }
 
+/* Hover-safe dim/blur: zero padding or display change so nothing ever shifts under the cursor */
 .emap-exp-card.is-dimmed {
   opacity: 0.34;
   filter: blur(0.75px);
-  padding: 8px 14px;
 }
 
 .emap-exp-card.is-dimmed:hover {
@@ -1141,7 +1140,12 @@
   filter: none;
 }
 
-.emap-exp-card.is-dimmed .emap-exp-sub {
+/* Applied only when another experience is actively clicked/focused */
+.emap-exp-card.is-compact {
+  padding: 8px 14px;
+}
+
+.emap-exp-card.is-compact .emap-exp-sub {
   display: none;
 }
 
@@ -1272,16 +1276,17 @@
   transition:
     opacity 180ms var(--ease-out),
     filter 180ms var(--ease-out),
-    transform 180ms var(--ease-out),
     background-color 150ms var(--ease-std),
-    border-color 150ms var(--ease-std);
+    border-color 150ms var(--ease-std),
+    box-shadow 150ms var(--ease-std);
 }
 
+/* Keep font-weight identical across hover/spotlit states so pills never change width or jitter */
 .emap-skill-pill.is-spotlit {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent-text);
-  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--accent-soft);
 }
 
 .emap-skill-pill.is-dimmed {
