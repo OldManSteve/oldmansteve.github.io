@@ -79,7 +79,11 @@
         "OAuth 2.0 / PKCE",
         "DLP & Zero Trust",
         "IM8",
-        "Cloud Security"
+        "Cloud Security",
+        "JavaScript",
+        "React",
+        "REST APIs",
+        "HTML/CSS"
       ],
       "published": true,
       "order": 1
@@ -104,7 +108,10 @@
         "Semantic Kernel",
         "RAG",
         "Python",
-        "REST APIs"
+        "REST APIs",
+        "C#",
+        "SQL",
+        "HTML/CSS"
       ],
       "published": true,
       "order": 2
@@ -143,7 +150,23 @@
         "3rd Place, Code Olympics 2023."
       ],
       "tags": [
-        "Computing Science"
+        "Computing Science",
+        "Python",
+        "REST APIs",
+        "JavaScript",
+        "C",
+        "C++",
+        "C#",
+        "Java",
+        "SQL",
+        "R",
+        "React",
+        "Django",
+        "Redis",
+        "HTML/CSS",
+        "Cryptography",
+        "Kubernetes",
+        "Docker"
       ],
       "published": true,
       "order": 4
@@ -163,7 +186,19 @@
       ],
       "tags": [
         "Cybersecurity",
-        "Forensics"
+        "Forensics",
+        "VPC",
+        "IAM",
+        "Python",
+        "C#",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "HTML/CSS",
+        "C++",
+        "Cryptography",
+        "Burp Suite",
+        "Cloud Security"
       ],
       "published": true,
       "order": 5
